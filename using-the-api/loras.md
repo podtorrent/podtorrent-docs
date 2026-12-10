@@ -83,6 +83,27 @@ If the machine that takes your request does not hold the file yet, the network
 has it fetch the file first. That takes seconds to minutes for a large file, and
 your request waits for it.
 
+## Styles from machine operators
+
+Some operators provide LoRAs of their own. A model that offers them lists
+`library` in its `lora` block (only while a machine holds the file now):
+
+```json
+"lora": { "base": "example-image-1", "slots": 2, "library": [ { "name": "noir", "label": "Noir", "default_scale": 0.6 } ] }
+```
+
+Name one with `library` instead of `id`. There is nothing to upload and no storage:
+
+```json
+{ "model": "example/image-1", "prompt": "a lighthouse at dusk",
+  "podtorrent": { "loras": [ { "library": "noir" }, { "id": "lora_8f3a…", "scale": 0.8 } ] } }
+```
+
+- An entry has `id` or `library`, never both. A style counts against the model's `slots`.
+- `scale` defaults to the style's `default_scale` (0.8 if it lists none).
+- The request goes only to a machine that holds that file. A name no machine holds is a 404 (`lora_not_found`); if none is free, 503 `no_lora_capacity`.
+- The price rules below apply as for any LoRA.
+
 ## Price
 
 A model's `price_extra` is added to its price for every request that uses at
