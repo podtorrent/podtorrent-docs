@@ -23,6 +23,51 @@ add the block.
 | `max_bytes` | The largest file you accept. One store serves every model, so if models differ you accept the largest value. |
 | `cache_bytes` | Disk kept for LoRAs, for the whole node (the smallest value if models differ), at least `max_bytes`. When a new file does not fit, the least recently used ones that no running request needs are deleted. |
 | `price_extra` | Optional. Added to the model's `per_image` or `per_video_second` for a request that uses at least one LoRA, even at scale 0. |
+| `match` | Optional. What a LoRA's tensor names and shapes must look like to fit this model; see [Refuse a LoRA that does not fit](#refuse-a-lora-that-does-not-fit). |
+
+## Refuse a LoRA that does not fit
+
+`base` is only a label. A LoRA made for another base model loads without error
+and gives bad output, so you can describe what your model's LoRAs look like and
+the agent refuses a file that cannot work, before any generation starts. This
+needs agent 0.8.0 or later.
+
+```json
+"lora": { "base": "example-image-1", "slots": 2, "max_bytes": 2147483648, "cache_bytes": 20000000000,
+          "match": { "key_contains_any": ["transformer_blocks"],
+                     "key_contains_none": ["double_blocks", "single_blocks"],
+                     "dims": [2048, 4096] } }
+```
+
+| Field | Meaning |
+| --- | --- |
+| `key_contains_any` | Up to 32 strings. At least one tensor name in the file contains one of them. |
+| `key_contains_none` | Up to 32 strings. No tensor name contains any of them. |
+| `dims` | Up to 32 integers: your model's hidden sizes. Some matrix in the file has one of them on one side. |
+
+Every field you set must hold; a field you leave out checks nothing, and no
+`match` means no check. Only tensor names and shapes are read, never the weights.
+
+{% hint style="info" %}
+**Match on stems, and leave a field out when unsure.** Trainers name the same
+layers differently: a `transformer.` prefix, ComfyUI's `diffusion_model.`,
+`lora_unet_` with underscores for dots. Use stems all of them share
+(`transformer_blocks`, not `transformer.transformer_blocks.0.`), without
+separators or layer numbers. A wrong refusal costs a client a good file.
+{% endhint %}
+
+The agent checks each upload as it arrives and answers with a short reason
+(`does not fit the model`). With the ComfyUI adapter, pass the same JSON (or
+`@file`) as `-lora-match`; it checks again before queueing a request, which also
+covers library files, and the client gets a 400 naming the file's `sha256`:
+
+```bash
+podtorrent-comfy-video ... -lora-match '{"key_contains_any":["transformer_blocks"],"dims":[2048]}'
+```
+
+If one node serves several models with `lora`, a file is refused only when it
+fits none of their `match` blocks. The network may run the same check at upload
+and refuse an obviously wrong file with 422 `lora_incompatible`.
 
 ## Offer your own styles
 

@@ -27,7 +27,7 @@ lists every field.
 | `cached_prompts` | no | `[{ "name", "sha256", "tokens" }]`; see [Advertise cached prompts](../running-a-node/cached-prompts.md) |
 | `price` | no | Replaces the node-wide price for this model |
 | `power_watts` | no | As above, for this model |
-| `lora` | no | Image and video models only: takes LoRAs clients upload (preview). `{ "base", "slots", "max_bytes", "cache_bytes", "price_extra", "library" }`; see [Offer LoRAs](../running-a-node/loras.md) |
+| `lora` | no | Image and video models only: takes LoRAs clients upload (preview). `{ "base", "slots", "max_bytes", "cache_bytes", "price_extra", "match", "library" }`; see [Offer LoRAs](../running-a-node/loras.md) |
 
 ## Price (`price`)
 
