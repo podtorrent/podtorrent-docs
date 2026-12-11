@@ -1,8 +1,4 @@
-# LoRAs (preview)
-
-{% hint style="warning" %}
-**Preview.** LoRAs are built and being tested; they are not on the public API yet. The names and limits below may change before release.
-{% endhint %}
+# LoRAs
 
 A LoRA is a small add-on file that changes an image or video model's output
 (a style, a character) without a new copy of the model. You upload yours once

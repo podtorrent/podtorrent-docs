@@ -1,7 +1,7 @@
-# Offer LoRAs (preview)
+# Offer LoRAs
 
-{% hint style="warning" %}
-**Preview.** LoRA support needs an agent release that is not out yet, and the network side is still being tested.
+{% hint style="info" %}
+Needs agent v0.8.0 or newer. Upgrade the agent before you add a `lora` block to a manifest.
 {% endhint %}
 
 Clients can upload LoRAs, small add-on files that change an image or video
