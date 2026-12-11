@@ -47,7 +47,7 @@ The file must be a `.safetensors` file of at most 2 GiB. You send it in parts.
      -H "Authorization: Bearer $PODTORRENT_API_KEY" --data-binary @part.aa
    ```
 
-3. **Complete it.** `POST /v1/loras/{id}/complete`. The network checks the size, that the file is a valid safetensors file, and its `sha256`. A bad file is deleted and the LoRA is marked `failed` (a 422 names `size`, `sha256` or `not_safetensors`). Otherwise `status` is `ready`.
+3. **Complete it.** `POST /v1/loras/{id}/complete`. The network checks the size, that the file is a valid safetensors file, and its `sha256`. A bad file is deleted and the LoRA is marked `failed` (a 422 names `size`, `sha256` or `not_safetensors`). The network also refuses a file that is not a LoRA, or that clearly belongs to another model family than the `base` you declared, with 422 `lora_incompatible` (`param` is `base`); upload a LoRA made for that base model. The check reads only the file's tensor names and shapes, so a file it accepts can still be a poor fit. Otherwise `status` is `ready`.
 
 Browsers can upload with `PUT` from an allowed site.
 
@@ -121,5 +121,7 @@ request used.
 | 403 | `lora_limit_reached`, `lora_storage_full` | Too many LoRAs, or too much stored |
 | 409 | `parts_missing`, `lora_exists` | Completing before every part arrived, or the same file already uploaded with a different base |
 | 422 | `size_mismatch`, `sha256_mismatch`, `not_safetensors` | The finished file is not what you declared |
+| 422 | `lora_incompatible` | Not a LoRA file, or clearly made for another model family than `base` (`param`: `base`) |
+| 400 | (the machine's refusal) | A machine checked the LoRA a request names against its model and refused it. The message names the LoRA's `sha256`. Use a LoRA made for that model |
 | 503 | `no_lora_capacity` | No machine serving the model takes LoRAs of this base, this many, or files this large |
 | 503 | `lora_unavailable` | The machine could not load the file; try again |
