@@ -15,7 +15,7 @@
 * [Choosing a tier and a price](using-the-api/tiers-and-prices.md)
 * [Cached prompts](using-the-api/cached-prompts.md)
 * [Models and offers](using-the-api/models-and-offers.md)
-* [LoRAs (preview)](using-the-api/loras.md)
+* [LoRAs](using-the-api/loras.md)
 * [Errors and limits](using-the-api/errors-and-limits.md)
 
 ## Running a node
@@ -27,7 +27,7 @@
 * [Write your manifest](running-a-node/manifest.md)
 * [Set prices and tiers](running-a-node/prices-and-tiers.md)
 * [Advertise cached prompts](running-a-node/cached-prompts.md)
-* [Offer LoRAs (preview)](running-a-node/loras.md)
+* [Offer LoRAs](running-a-node/loras.md)
 * [Choose a connection mode](running-a-node/connection-modes/README.md)
   * [Outbound (default)](running-a-node/connection-modes/outbound.md)
   * [Cloudflare Tunnel](running-a-node/connection-modes/cloudflare-tunnel.md)
