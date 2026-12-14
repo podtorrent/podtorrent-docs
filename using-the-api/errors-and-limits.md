@@ -17,6 +17,12 @@ Errors look like OpenAI's:
 | 429 | `rate_limit_error` | Your key hit a quota | Slow down, or wait for the reset |
 | 503 | `capacity_error` | No node serves the model at that tier and price, none had a free slot in time, or the nodes tried failed | Check `/v1/models`, raise your price ceiling, use `batch`, or retry later |
 
+Video has more specific errors, listed under
+[Drafts and finalize](video.md#drafts-and-finalize): `seed_not_accepted` (400),
+`draft_not_complete` and `draft_seed_unknown` (409), and
+`draft_node_unavailable` (503). A `size` no machine offers is a 503
+`capacity_error` that names the size.
+
 Errors from the engine itself, for example a `400` for a parameter it doesn't
 support, are passed through with the engine's status and body.
 

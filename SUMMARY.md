@@ -15,6 +15,7 @@
 * [Choosing a tier and a price](using-the-api/tiers-and-prices.md)
 * [Cached prompts](using-the-api/cached-prompts.md)
 * [Models and offers](using-the-api/models-and-offers.md)
+* [Video](using-the-api/video.md)
 * [LoRAs](using-the-api/loras.md)
 * [Errors and limits](using-the-api/errors-and-limits.md)
 

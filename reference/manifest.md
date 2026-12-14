@@ -31,11 +31,13 @@ lists every field.
 
 ## Price (`price`)
 
-All in USD per million tokens.
+Token prices are in USD per million tokens. Video prices are in USD per second.
 
 | Field | Meaning |
 | --- | --- |
 | `per_mtok_in` | Input tokens |
 | `per_mtok_out` | Output tokens |
 | `per_mtok_in_cached` | Input tokens served from cache (default `per_mtok_in`) |
+| `per_video_second` | Video models: USD per second of generated video. Required when `per_video_second_by_size` is set |
+| `per_video_second_by_size` | Optional, video models: USD per second for each size the model accepts, as `{ "832x480": 0.04, "1280x720": 0.08 }` (agent v0.9.0 or newer); see [Set prices and tiers](../running-a-node/prices-and-tiers.md#price-video-by-size) |
 | `batch` | Batch-tier price with the same fields (default the main price) |

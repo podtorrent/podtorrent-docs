@@ -8,6 +8,8 @@ Base URL: `https://api.podtorrent.com`. All `/v1/` endpoints need
 | `POST` | `/v1/chat/completions` | key | Chat completion, streaming or not | [Chat completions](../using-the-api/chat-completions.md) |
 | `GET` | `/v1/models` | key | Models a connected node serves | [Models and offers](../using-the-api/models-and-offers.md) |
 | `GET` | `/v1/network/offers` | key | Capacity and prices per model and tier | [Models and offers](../using-the-api/models-and-offers.md#network-offers) |
+| `POST` | `/v1/videos` | key | Start a video job (also `GET /v1/videos`, `GET`/`DELETE /v1/videos/{id}`, `GET /v1/videos/{id}/content`, `POST /v1/videos/{id}/remix`) | [Video](../using-the-api/video.md) |
+| `POST` | `/v1/videos/{id}/finalize` | key | Re-render a completed draft at a final size, on the same machine and seed | [Video](../using-the-api/video.md#drafts-and-finalize) |
 | `POST` | `/v1/prompts` | key | Id of a conversation opening, for caching | [Cached prompts](../using-the-api/cached-prompts.md) |
 | `GET` | `/v0/network/keys` | none | Network's public receipt-signing key | [Receipts and billing](../concepts/receipts-and-billing.md) |
 | `GET` | `/healthz` | none | Returns `ok` | — |
@@ -21,6 +23,13 @@ For `POST /v1/chat/completions`, in a `podtorrent` body object or as headers:
 | `podtorrent.tier` | `X-PodTorrent-Tier` | `interactive` | `interactive` or `batch` |
 | `podtorrent.max_price_per_mtok_out` | `X-PodTorrent-Max-Price-Per-Mtok-Out` | none | Number ≥ 0, USD per million output tokens |
 
+For `POST /v1/videos` and `POST /v1/videos/{id}/finalize`:
+
+| Body field | Header | Default | Values |
+| --- | --- | --- | --- |
+| `podtorrent.max_price_per_video_second` | `X-PodTorrent-Max-Price-Per-Video-Second` | none | Number ≥ 0, USD per second, for the size you ask for |
+| `podtorrent.allow_other_node` | none | `false` | `finalize` only: `true` lets the job run on another machine |
+
 ## Response headers
 
 | Header | Values |
@@ -28,6 +37,7 @@ For `POST /v1/chat/completions`, in a `podtorrent` body object or as headers:
 | `X-PodTorrent-Node` | Node id |
 | `X-PodTorrent-Tier` | `interactive` or `batch` |
 | `X-PodTorrent-Cache-Hit` | `true` or `false` |
+| `X-PodTorrent-Free-Draft-Seconds-Remaining` | Video requests: free draft seconds left today for the key |
 | `X-PodTorrent-Own-Node` | `true` or `false`; operators' own client keys only |
 
 ## `POST /v1/prompts`
