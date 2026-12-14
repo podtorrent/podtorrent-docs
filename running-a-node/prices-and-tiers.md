@@ -51,7 +51,7 @@ takes you much more compute, so you can set a price per output size instead:
 * The keys are the sizes you accept. A request for a size that is not listed is
   not sent to you. Keep them equal to the sizes your engine allows (for the
   ComfyUI adapter, its `-sizes` flag).
-* `per_video_second` is then required. It is the rate for a request that names
+* `per_video_second` is then required (above 0). It is the rate for a request that names
   no size.
 * A `batch` price may have its own map. Without one it uses the main map.
 * A LoRA's `price_extra.per_video_second` is added at every size.
@@ -63,9 +63,9 @@ Clients use small sizes for cheap drafts, then
 [finalize](../using-the-api/video.md#drafts-and-finalize) the ones they keep, on
 your machine with the same seed. You are paid your full price for both jobs.
 
-{% hint style="warning" %}
-Add the map only after the network you connect to supports it. A node without
-the map is unaffected.
+{% hint style="info" %}
+A node without the map is unaffected. Upgrade the agent to v0.9.0 or newer
+before you add it.
 {% endhint %}
 
 ## Tiers

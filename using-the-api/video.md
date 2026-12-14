@@ -115,7 +115,9 @@ a key its own pool.
 
 * The job object has `free_draft_seconds` (how many of its seconds were free)
   and `free_draft_seconds_remaining`.
-* Responses carry `X-PodTorrent-Free-Draft-Seconds-Remaining`.
+* The responses that start a job (create and finalize) carry
+  `X-PodTorrent-Free-Draft-Seconds-Remaining`. Free seconds apply to priced
+  machines only.
 * Free seconds still count toward your daily video seconds limit.
 * The machine that serves the job is paid its full price either way.
 * Free seconds apply first, then the draft credit on the rest.
