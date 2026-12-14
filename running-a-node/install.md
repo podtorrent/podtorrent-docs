@@ -22,7 +22,7 @@ podtorrent-agent -version
 ## Container
 
 ```bash
-docker pull ghcr.io/munerate/podtorrent-agent:v0.5.0
+docker pull ghcr.io/podtorrent/podtorrent-agent:v0.8.0
 ```
 
 The image is distroless, runs as a non-root user and has no shell.

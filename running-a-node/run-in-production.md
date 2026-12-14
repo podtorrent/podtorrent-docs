@@ -42,7 +42,7 @@ docker run -d --name podtorrent-agent --restart unless-stopped \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
   -e PODTORRENT_NODE_TOKEN=... \
   -v /etc/podtorrent/manifest.json:/manifest.json:ro \
-  ghcr.io/munerate/podtorrent-agent:v0.5.0 \
+  ghcr.io/podtorrent/podtorrent-agent:v0.8.0 \
   -manifest /manifest.json -engine http://engine:8000
 ```
 
