@@ -12,6 +12,7 @@ Errors look like OpenAI's:
 | --- | --- | --- | --- |
 | 400 | `invalid_request_error` | Body isn't JSON, `model` is missing, or a PodTorrent option is invalid | Fix the request |
 | 401 | `authentication_error` | Key is missing, unknown or disabled | Check the key |
+| 402 | `insufficient_quota` | Your balance is empty and no free node could take the request, or you've used a node's free daily limit | Add funds in the dashboard, or pick a model that's free right now |
 | 404 | `invalid_request_error` | Unknown path | Check the URL |
 | 429 | `rate_limit_error` | Your key hit a quota | Slow down, or wait for the reset |
 | 503 | `capacity_error` | No node serves the model at that tier and price, none had a free slot in time, or the nodes tried failed | Check `/v1/models`, raise your price ceiling, use `batch`, or retry later |

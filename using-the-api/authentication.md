@@ -6,9 +6,13 @@ Send your API key as a bearer token on every `/v1/` request:
 Authorization: Bearer pt_...
 ```
 
-* Keys start with `pt_` and are issued by the PodTorrent team.
-* We store only a hash of your key, so we can't show it to you again. If you
-  lose it, ask for a new one.
+* Keys start with `pt_`. Make one yourself in the
+  [dashboard](https://dashboard.podtorrent.com/#keys) under **API keys**:
+  sign in with your email, and your first sign-in creates your account.
+* We store only a hash of your key, so it's shown once and we can't show it
+  to you again. If you lose it, revoke it in the dashboard and make a new one.
+* An operator can also give you a key for its own nodes. See
+  [Your own clients](../operators/own-clients.md).
 * A key can have limits on requests per minute and tokens per day. See
   [Errors and limits](errors-and-limits.md#quotas).
 
