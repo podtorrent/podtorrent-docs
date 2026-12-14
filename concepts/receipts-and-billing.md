@@ -16,6 +16,9 @@ cost = (input tokens − cached tokens) × input price
 Prices are per million tokens, in US dollars. Token counts come from the
 engine's `usage`.
 
+Video is billed per second of clip: `seconds × the rate for the size`. See
+[Video](../using-the-api/video.md#price-by-size).
+
 ## Signed receipts
 
 After each request:
