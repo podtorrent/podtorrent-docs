@@ -29,6 +29,12 @@ names it. The tier, trust and price options work as for
 `podtorrent.max_price_per_video_second` (header
 `X-PodTorrent-Max-Price-Per-Video-Second`).
 
+`input_reference` is a picture the clip starts from (PNG, JPEG or WebP, up to
+20 MB): a `data:` URL, an `https` link, or a file in a multipart upload. Only
+models that list `"inputs": ["image"]` in `GET /v1/models` take one; others
+answer 400 `unsupported_input`. Node operators: see
+[Accept images in video models](../running-a-node/image-to-video.md).
+
 ## Price by size
 
 A model's price per second of video can depend on the output `size`. Look

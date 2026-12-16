@@ -29,6 +29,7 @@
 * [Set prices and tiers](running-a-node/prices-and-tiers.md)
 * [Advertise cached prompts](running-a-node/cached-prompts.md)
 * [Offer LoRAs](running-a-node/loras.md)
+* [Accept images in video models](running-a-node/image-to-video.md)
 * [Choose a connection mode](running-a-node/connection-modes/README.md)
   * [Outbound (default)](running-a-node/connection-modes/outbound.md)
   * [Cloudflare Tunnel](running-a-node/connection-modes/cloudflare-tunnel.md)
