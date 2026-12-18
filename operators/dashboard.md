@@ -20,12 +20,36 @@ the agent, appears after **Add node** and **New token**. See
 
 | Section (tab) | Shows |
 | --- | --- |
-| **Nodes** (Nodes) | Each node live: connected or not, agent version, tiers, and per model the precision, slots and free slots. Get or replace a node's token, and **Add node** to link another machine (self-serve operators: up to 5 nodes) |
+| **Nodes** (Nodes) | Each node live: connected or not, agent version, tiers, and per model the precision, slots and free slots. Get or replace a node's token, [choose which clients it serves](#choose-which-clients-a-node-serves), and **Add node** to link another machine (self-serve operators: up to 5 nodes) |
 | **Speed** (Nodes) | Per node and model: time to first token (median and 95th percentile), tokens per second per request, peak tokens per second, and peak tokens per second per watt |
 | **Tokens and earnings** (Earnings) | Per day, node and model: requests, tokens, earnings from matched requests, and the value of unmatched ones |
 | **Your clients** (Clients) | [Your clients' keys](own-clients.md): make and revoke them; per key, requests, tokens, billed amount and how much ran on your own nodes |
 
 You can look back up to 90 days.
+
+## Choose which clients a node serves
+
+Some networks run on PodTorrent under their own name and domain, with their
+own clients and model list. When the console offers one, you can choose, per
+node, whose clients it serves. Nobody has to set this up for you.
+
+- **When you create a node**, it serves PodTorrent unless you change it with
+  the **Serves PodTorrent ▾** button next to the node id (in first sign-in
+  and in **Add a node**). Type in the filter to narrow a long list; **Back to
+  PodTorrent** undoes a pick.
+- **For a node you already have**, click **Change** in the node's **Serves**
+  column on the Nodes tab. It applies from the next request. The node keeps
+  running with the same token, so you don't restart it or change its
+  settings.
+
+The machine needs nothing extra: the same token, manifest and agent or app.
+It can connect to the default network address. A node serves one network at a
+time, and its usage and earnings show on this console whichever one it serves.
+Only nodes that serve PodTorrent can be [private](own-clients.md), because your
+client keys are PodTorrent keys.
+
+If the console shows no **Serves** button, PodTorrent is the only network on
+offer and every node serves it.
 
 ## Tokens per watt
 

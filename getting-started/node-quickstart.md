@@ -33,7 +33,7 @@ up yourself, with no review and no waiting:
 2. Sign in on the operator console with your email (a one-time code, no
    password).
 3. Under **Set up your node**, check the suggested node id (random, like
-   `swift-servo-42`; edit it, or click **Shuffle** for another). Clients see
+   `swift-servo-42`; edit it, or click the shuffle icon in the field for another). Clients see
    this id, so keep names out of it.
 4. Click **Create node and get token**, copy the token, and follow the app or
    agent steps shown next to it.
