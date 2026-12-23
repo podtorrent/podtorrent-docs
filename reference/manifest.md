@@ -19,7 +19,7 @@ lists every field.
 | --- | --- | --- |
 | `id` | yes | Model id exactly as your engine's `/v1/models` lists it |
 | `slots` | yes | Most requests for this model at once |
-| `quant` | no | Precision running: `bf16`, `fp8`, `q4_k_m`, … |
+| `quant` | no | Precision running: `bf16`, `fp8`, `q4_k_m`, … If left out, the network reads it from a suffix of `id`, if there is one |
 | `context_max` | no | Longest prompt plus output, in tokens |
 | `speed.single_tps` | no | Output tokens/s for one request alone |
 | `speed.batch_tps` | no | Total output tokens/s with all slots busy |

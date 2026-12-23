@@ -27,6 +27,13 @@ network when yours can't take them.
   serving node's price. On your own nodes that nets out to zero. On other
   operators' nodes, they're paid as usual.
 
+With network fallback off, asking for a model none of your nodes serves gets
+`operator_no_capacity`, not `model_not_found`.
+
+Network fallback is not the
+[`podtorrent.fallback` request option](../using-the-api/models-and-offers.md#fall-back-to-the-same-family),
+which lets a client accept another model of the same family.
+
 Responses to these keys include an `X-PodTorrent-Own-Node` header: `true` if
 your node served it, `false` if it spilled over.
 

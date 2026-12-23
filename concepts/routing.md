@@ -6,7 +6,8 @@ For each request the gateway picks one node. Here's how.
 
 A node can take the request only if all of these hold:
 
-* It serves the requested model.
+* It serves the requested model, in the requested precision if the
+  [model id](../using-the-api/models-and-offers.md#model-ids) names one.
 * It accepts the request's tier.
 * Its output price for that tier is within the client's ceiling, if one was
   set.
@@ -45,8 +46,16 @@ If some node qualifies but none has a free slot, the request waits:
 | batch | 2 minutes |
 
 If a slot frees up, the request goes there. If not, the client gets a `503`
-`capacity_error`. If no node serves the model at all, the `503` comes right
-away.
+`capacity_error`.
+
+The answer comes right away when no node qualifies at all. If the model is
+online but your tier, price ceiling or `trust` setting rules out every node,
+it's a `503`. If no node serves the model, a chat request gets a `404`
+`model_not_found` (a `503` if its machines went offline in the last 10
+minutes), and image and video requests get a `503`. See
+[Errors and limits](../using-the-api/errors-and-limits.md), and
+[`auto` and fallback](../using-the-api/models-and-offers.md#ask-for-any-model-auto)
+to have another model answer instead.
 
 ## When a node fails
 

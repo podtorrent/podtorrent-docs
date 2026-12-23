@@ -24,11 +24,14 @@ The agent keeps a link open to the gateway, so the node needs no open ports.
 
 ## What happens to one request
 
-1. Your app sends `POST /v1/chat/completions` with a model name.
+1. Your app sends `POST /v1/chat/completions` with a model name, or
+   [`auto`](../using-the-api/models-and-offers.md#ask-for-any-model-auto) to let
+   the network choose one.
 2. The gateway finds the nodes that serve that model, at a price you accept,
    with a free slot.
 3. It picks the best one (see [Routing and queueing](../concepts/routing.md))
-   and forwards your request unchanged.
+   and forwards your request,
+   [almost unchanged](../using-the-api/chat-completions.md#what-the-gateway-changes).
 4. The node's engine answers. The answer streams back to you through the
    agent and the gateway.
 5. The gateway records token counts and timings. It never stores your prompt

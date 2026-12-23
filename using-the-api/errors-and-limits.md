@@ -14,8 +14,29 @@ Errors look like OpenAI's:
 | 401 | `authentication_error` | Key is missing, unknown or disabled | Check the key |
 | 402 | `insufficient_quota` | Your balance is empty and no free node could take the request, or you've used a node's free daily limit | Add funds in the dashboard, or pick a model that's free right now |
 | 404 | `invalid_request_error` | Unknown path | Check the URL |
+| 404 | `invalid_request_error` | Chat only, code `model_not_found`: no machine serves the model, and none did in the last 10 minutes | Don't retry. Pick a model from `available_models`, or use [`auto`](models-and-offers.md#ask-for-any-model-auto) |
 | 429 | `rate_limit_error` | Your key hit a quota | Slow down, or wait for the reset |
-| 503 | `capacity_error` | No node serves the model at that tier and price, none had a free slot in time, or the nodes tried failed | Check `/v1/models`, raise your price ceiling, use `batch`, or retry later |
+| 503 | `capacity_error` | No node serves the model at that tier and price (or `trust` setting), none had a free slot in time, or the nodes tried failed | Check `/v1/models`, raise your price ceiling, use `batch`, or retry later |
+
+A `model_not_found` error names up to five chat models you could use now with
+the same tier and price ceiling, the same family first. The list can be empty:
+
+```json
+{ "error": { "message": "the model example/old-model is not available. Online now: meta-llama/llama-3.3-70b. Or use \"auto\" to get a model that is online",
+  "type": "invalid_request_error", "param": "model", "code": "model_not_found",
+  "available_models": ["meta-llama/llama-3.3-70b"] } }
+```
+
+Two `503` codes on chat tell you more:
+
+| `code` | Meaning |
+| --- | --- |
+| `model_offline` | The model's machines went offline in the last 10 minutes. Try again soon |
+| `no_model_online` | You sent `auto`, and no chat model you can use (at your tier, price ceiling and `trust` setting) is available |
+
+Image and video requests for a model nobody serves get a `503`, not a `404`.
+Operators' client keys with network fallback off get
+[`operator_no_capacity`](../operators/own-clients.md) instead.
 
 Video has more specific errors, listed under
 [Drafts and finalize](video.md#drafts-and-finalize): `seed_not_accepted` (400),
@@ -40,4 +61,6 @@ moment can go a little over the limit before the `429`s start.
 
 * `503` after waiting: the network is full for that model. Back off and try
   again, or switch to the `batch` tier, which waits longer.
+* `503` `model_offline`: wait a little and retry.
+* `404` `model_not_found`: retrying won't help. Change the model.
 * `429`: wait. The message says which limit you hit.

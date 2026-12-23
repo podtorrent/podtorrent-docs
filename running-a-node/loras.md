@@ -99,7 +99,7 @@ same file.
 
 - The network asks your agent to fetch a file only when a request needs it. The agent downloads it over HTTPS from the network's own address only (it follows no redirect, and refuses any other address), checks its size and hash, and hands it to your engine. The agent does not keep the file; your engine does.
 - The agent tells the network which files it holds, and the network prefers a machine that already has the files a request names.
-- When a client deletes a LoRA, the network tells your agent to delete it too. Files you put there yourself are never deleted by the network.
+- When a client deletes a LoRA, or nobody has used it for 30 days, the network tells your agent to delete it. It is sent again if a later request needs it. Files you put there yourself are never deleted by the network.
 - A node never learns which account a file belongs to or what the client called it.
 
 {% hint style="warning" %}

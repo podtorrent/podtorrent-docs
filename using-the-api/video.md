@@ -35,6 +35,34 @@ models that list `"inputs": ["image"]` in `GET /v1/models` take one; others
 answer 400 `unsupported_input`. Node operators: see
 [Accept images in video models](../running-a-node/image-to-video.md).
 
+While a job runs, the job object may carry `expected_seconds`: how long it
+should take from `created_at`, based on that machine's recent clips of the
+model. It is absent until there are enough. Prefer `progress` when it moves.
+The field is temporary and will go away once machines report live progress.
+
+## When you're charged
+
+**You pay only for videos that complete.** A job is charged when it is
+accepted. The charge is given back if the job fails, or if you delete it before
+it completes. Free draft seconds go back to your daily pool, and a finalize's
+draft credit goes back to the draft. The seconds of a failed or deleted job
+still count toward your key's daily video quota, if it has one.
+
+A job that won't finish shows `failed` within minutes: when the machine reports a failure or times it out (5 minutes
+by default), when the machine has been offline for 2 minutes, or 10 minutes
+after you submitted it at the latest. `failed` is final, whatever the
+`error.code`: it can be the network's own `video_failed` or a code from the
+machine.
+
+## Sizes and machine limits
+
+Machines serving one model can be set up differently. If a machine refuses
+your `size`, the network may ask it again for its own size of the same shape
+(a close aspect ratio). The job's `size` shows what you get. If a machine
+refuses your `seconds`, `quality` or `size` outright, the network tries another
+one. If that one refuses too, you get its `400`. A remix always runs on the
+original machine. A finalize does too, unless you set `allow_other_node`.
+
 ## Price by size
 
 A model's price per second of video can depend on the output `size`. Look

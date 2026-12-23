@@ -23,6 +23,7 @@ the agent, appears after **Add node** and **New token**. See
 | **Nodes** (Nodes) | Each node live: connected or not, agent version, tiers, and per model the precision, slots and free slots. Get or replace a node's token, [choose which clients it serves](#choose-which-clients-a-node-serves), and **Add node** to link another machine (self-serve operators: up to 5 nodes) |
 | **Speed** (Nodes) | Per node and model: time to first token (median and 95th percentile), tokens per second per request, peak tokens per second, and peak tokens per second per watt |
 | **Tokens and earnings** (Earnings) | Per day, node and model: requests, tokens, earnings from matched requests, and the value of unmatched ones |
+| **Your earnings** (Accounts) | What your nodes earned and where the money came from: client payments, free credits or other sources, with a table per node. It doesn't change what you're owed |
 | **Your clients** (Clients) | [Your clients' keys](own-clients.md): make and revoke them; per key, requests, tokens, billed amount and how much ran on your own nodes |
 
 You can look back up to 90 days.
