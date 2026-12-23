@@ -17,7 +17,8 @@ Prices are per million tokens, in US dollars. Token counts come from the
 engine's `usage`.
 
 Video is billed per second of clip: `seconds × the rate for the size`. See
-[Video](../using-the-api/video.md#price-by-size).
+[Video](../using-the-api/video.md#price-by-size). A video that doesn't complete
+[costs nothing](../using-the-api/video.md#when-youre-charged).
 
 ## Signed receipts
 

@@ -45,5 +45,6 @@ X-PodTorrent-Max-Price-Per-Mtok-Out: 0.3
 If both are set, the body wins.
 
 An unknown tier, or a ceiling that isn't a number of 0 or more, gets a `400`.
-If no node serves the model within your ceiling, you get a `503`
-`capacity_error`.
+If the model is online but no node serves it within your ceiling, you get a
+`503` `capacity_error`. With `"model": "auto"`, you get it when no chat model is
+within your ceiling.

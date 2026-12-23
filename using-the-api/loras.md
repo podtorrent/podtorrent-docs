@@ -52,7 +52,7 @@ Browsers can upload with `PUT` from an allowed site.
 | Request | Does |
 | --- | --- |
 | `GET /v1/loras` | Your LoRAs, newest first (`limit`, `after`, `order`) |
-| `GET /v1/loras/{id}` | One LoRA: `id`, `name`, `base`, `size`, `sha256`, `status` (`uploading`, `ready`, `failed`), `created_at` |
+| `GET /v1/loras/{id}` | One LoRA: `id`, `name`, `base`, `size`, `sha256`, `status` (`uploading`, `ready`, `failed`), `created_at`, and `expires_at` once `ready` |
 | `DELETE /v1/loras/{id}` | Unusable at once; the file is deleted and machines holding it are told to delete it. A request already running keeps it until it ends. |
 
 All keys of one account share the account's LoRAs. A key with no account has
@@ -60,6 +60,13 @@ its own. Another account's id is a 404.
 
 Limits: 2 GiB per file, 5 GiB and 20 LoRAs per account, 5 uploads at a time.
 An upload you never complete is dropped after 24 hours. Storage is free for now.
+
+A ready LoRA is deleted after **180 days** without use. Naming it in a request,
+or declaring the same file again with `POST /v1/loras`, restarts the clock;
+`expires_at` (Unix seconds) is when it will be deleted if unused. After it is deleted you can
+upload the file again. Machines drop their copy after 30 days without use, or
+sooner if they need the disk, so the first request after a long pause waits for
+the file to be sent again.
 
 ## Use a LoRA
 

@@ -6,7 +6,7 @@ Base URL: `https://api.podtorrent.com`. All `/v1/` endpoints need
 | Method | Path | Auth | Purpose | Guide |
 | --- | --- | --- | --- | --- |
 | `POST` | `/v1/chat/completions` | key | Chat completion, streaming or not | [Chat completions](../using-the-api/chat-completions.md) |
-| `GET` | `/v1/models` | key | Models a connected node serves | [Models and offers](../using-the-api/models-and-offers.md) |
+| `GET` | `/v1/models` | key | Models a connected node serves, with names, families and precisions | [Models and offers](../using-the-api/models-and-offers.md) |
 | `GET` | `/v1/network/offers` | key | Capacity and prices per model and tier | [Models and offers](../using-the-api/models-and-offers.md#network-offers) |
 | `POST` | `/v1/videos` | key | Start a video job (also `GET /v1/videos`, `GET`/`DELETE /v1/videos/{id}`, `GET /v1/videos/{id}/content`, `POST /v1/videos/{id}/remix`) | [Video](../using-the-api/video.md) |
 | `POST` | `/v1/videos/{id}/finalize` | key | Re-render a completed draft at a final size, on the same machine and seed | [Video](../using-the-api/video.md#drafts-and-finalize) |
@@ -22,6 +22,10 @@ For `POST /v1/chat/completions`, in a `podtorrent` body object or as headers:
 | --- | --- | --- | --- |
 | `podtorrent.tier` | `X-PodTorrent-Tier` | `interactive` | `interactive` or `batch` |
 | `podtorrent.max_price_per_mtok_out` | `X-PodTorrent-Max-Price-Per-Mtok-Out` | none | Number ≥ 0, USD per million output tokens |
+| `podtorrent.trust` | `X-PodTorrent-Trust` | `open` | `open`, or `verified`: only nodes that keep passing the network's test requests for the model |
+| `podtorrent.fallback` | `X-PodTorrent-Fallback` | `none` | `none` or `family`; see [Fall back to the same family](../using-the-api/models-and-offers.md#fall-back-to-the-same-family) |
+
+`model` can also be [`auto`](../using-the-api/models-and-offers.md#ask-for-any-model-auto).
 
 For `POST /v1/videos` and `POST /v1/videos/{id}/finalize`:
 
@@ -35,6 +39,7 @@ For `POST /v1/videos` and `POST /v1/videos/{id}/finalize`:
 | Header | Values |
 | --- | --- |
 | `X-PodTorrent-Node` | Node id |
+| `X-PodTorrent-Model` | Chat: id of the model that answered |
 | `X-PodTorrent-Tier` | `interactive` or `batch` |
 | `X-PodTorrent-Cache-Hit` | `true` or `false` |
 | `X-PodTorrent-Free-Draft-Seconds-Remaining` | Video requests: free draft seconds left today for the key |

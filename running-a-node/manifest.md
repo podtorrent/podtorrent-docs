@@ -18,7 +18,11 @@ That's enough to start. Only three things are required:
 
 * `node`: a name for this node, shown in your reports.
 * `models[].id`: the model id **exactly** as your engine's `/v1/models` lists
-  it. Clients ask for the model by this id.
+  it. The network lists it under a
+  [normalized id](../using-the-api/models-and-offers.md#model-ids) (lower case,
+  no precision suffix) and sends your engine your own id. If two of your models
+  normalize to the same id, only the first is offered. Don't name a model
+  `auto`: the name is reserved.
 * `models[].slots`: the most requests for this model you'll serve at once.
   The network never sends more.
 
