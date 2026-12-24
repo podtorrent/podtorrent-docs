@@ -19,6 +19,12 @@
 * [LoRAs](using-the-api/loras.md)
 * [Errors and limits](using-the-api/errors-and-limits.md)
 
+## Adding it to your website
+
+* [Add PodTorrent to your website](websites/quickstart.md)
+* [Script reference](websites/script-reference.md)
+* [Use your own server](websites/server.md)
+
 ## Running a node
 
 * [What you need](running-a-node/requirements.md)
