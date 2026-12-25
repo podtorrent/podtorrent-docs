@@ -20,6 +20,22 @@ Video is billed per second of clip: `seconds × the rate for the size`. See
 [Video](../using-the-api/video.md#price-by-size). A video that doesn't complete
 [costs nothing](../using-the-api/video.md#when-youre-charged).
 
+## Credits and top-ups
+
+The dashboard shows your balance and what requests cost as **credits**: 1,000
+credits are US$1. The API states prices and costs in US dollars.
+
+You add credits under **Billing**, from 10,000 credits (US$10) to 1,000,000
+(US$1,000) at a time. A top-up fee is added to the price, so you get all the
+credits you choose:
+
+| Pay with | Fee | Price of 10,000 credits |
+| --- | --- | --- |
+| Card | 5% plus 30¢ | US$10.80 |
+| USDC (Solana) | 5% | US$10.50 |
+
+Operators' earnings are shown in US dollars.
+
 ## Signed receipts
 
 After each request:
