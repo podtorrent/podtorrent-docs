@@ -42,7 +42,7 @@ For `POST /v1/videos` and `POST /v1/videos/{id}/finalize`:
 | `X-PodTorrent-Model` | Chat: id of the model that answered |
 | `X-PodTorrent-Tier` | `interactive` or `batch` |
 | `X-PodTorrent-Cache-Hit` | `true` or `false` |
-| `X-PodTorrent-Free-Draft-Seconds-Remaining` | Video requests: free draft seconds left today for the key |
+| `X-PodTorrent-Free-Draft-Seconds-Remaining` | Video requests: free draft seconds left today, for a key with a free draft pool |
 | `X-PodTorrent-Own-Node` | `true` or `false`; operators' own client keys only |
 
 ## `POST /v1/prompts`
