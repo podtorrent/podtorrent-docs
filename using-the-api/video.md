@@ -142,10 +142,10 @@ A free draft cost nothing, so it earns no credit.
 
 ### Free drafts
 
-Each key has a daily pool of free video seconds for drafts, reset at 00:00 UTC.
-A draft is a job at or under 832x480 pixels (width times height). By default
-the pool is 30 seconds a day. The PodTorrent team can change the limits, or give
-a key its own pool.
+There are no free drafts at the moment: drafts are charged like any other
+video. The PodTorrent team can give a key its own daily pool of free video
+seconds, reset at 00:00 UTC. A draft is then a job at or under 832x480 pixels
+(width times height). For a key with a pool:
 
 * The job object has `free_draft_seconds` (how many of its seconds were free)
   and `free_draft_seconds_remaining`.
