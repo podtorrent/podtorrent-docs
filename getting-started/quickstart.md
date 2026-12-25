@@ -6,7 +6,7 @@ You need a PodTorrent API key. Keys start with `pt_`. To get one:
    email. We send you a one-time code, and your first sign-in creates your
    account.
 2. Make a key under **API keys**. It's shown once, so copy it somewhere safe.
-3. To use paid models, add [credits](../concepts/receipts-and-billing.md#credits-and-top-ups)
+3. To use paid models, add [funds](../concepts/receipts-and-billing.md#balance-and-top-ups)
    under **Billing**. You pay per token at each node's price. Models that a node serves for free need no funds.
 
 Want to try a model before writing code? Paste your key into the
